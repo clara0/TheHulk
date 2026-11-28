@@ -13,7 +13,7 @@ iid2loc --file-path /path/to/instrumented/file.js --iid 1234
 
 @example
 -------------------------------------
-iid2loc /home/jackfromeast/Desktop/TheHulk/proxy-server/cache/jupyter.org/a6281b19ad2dde82be9e9d94dda81ba0_jalangi_.js 83025
+iid2loc /home/clara/jhu/web-sec/proj/TheHulk/proxy-server/cache/jupyter.org/a6281b19ad2dde82be9e9d94dda81ba0_jalangi_.js 83025
 """
 import argparse
 import os

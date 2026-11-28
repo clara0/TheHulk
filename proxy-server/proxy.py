@@ -16,6 +16,7 @@
 import os
 import sys
 import time
+import re
 import json
 import shutil
 import hashlib
@@ -50,6 +51,50 @@ class JalangiResponseHandler:
     self.cache = Cache(self.cache_config['CACHE_PATH'])
     self.instrumentor = Instrumentor(self.instrument_config,
                                      self.cache)
+
+  def inject_candidate_markup(self, html, url):
+    """
+    Experimental injector for the controlled local test page.
+
+    Inserts anchors before the first script in the body.
+    Other sites and URLs are unchanged.
+    """
+    print(f"[CHAIN DEBUG] Injection called for: {url}", flush=True)
+
+    # Only modify controlled test page
+    if url != "http://127.0.0.1:8000/index.html":
+        return html
+
+    markup_path = os.environ.get("HULK_CHAIN_MARKUP_FILE")
+
+    if not markup_path:
+        return html
+
+    path = Path(markup_path)
+
+    if not path.is_file():
+        return html
+
+    markup = path.read_text(encoding="utf-8")
+
+    if not markup.strip():
+        return html
+
+    # Scope this initial injector to pages whose relevant
+    # scripts are located in the body.
+    body_match = re.search(r"<body\b[^>]*>", html, flags=re.IGNORECASE)
+
+    if not body_match:
+        return html
+
+    body_start = body_match.end()
+    script_match = re.search(r"<script\b", html[body_start:], flags=re.IGNORECASE)
+
+    if not script_match:
+        return html
+
+    position = body_start + script_match.start()
+    return (html[:position] + "\n" + markup + "\n" + html[position:])
 
   def filter(self, url):
     if url in self.ignore:
@@ -133,16 +178,24 @@ class JalangiResponseHandler:
             return
 
           logger.info("Response intercepted {JS}: %s", short_url)
-          
+
           response_text = self.safe_get_response_text(flow)
           if response_text is None:
             return
 
           cache_start_time = time.time() # Measurement
-          if self.cache_config['CACHE_ENABLE']:
-            self.cache.save_cache_file(flow.request.url, response_text, 'js', 'raw')
-          instrument_start_time = time.time() # Measurement
-          flow.response.text = self.instrumentor.instrument(flow.request.url, response_text, 'js')
+
+          if content_type.find('html') >= 0:
+            if flow.request.url.endswith('.json'):
+                return
+            logger.info("Response intercepted {HTML}: %s", short_url)
+            response_text = self.safe_get_response_text(flow)
+            if response_text is None:
+                return
+            self.cache.save_cache_file(flow.request.url, response_text, 'html', 'raw')
+            # Instrument the modified HTML
+            flow.response.text = self.instrumentor.instrument(flow.request.url, response_text, 'html')
+
           instrument_end_time = time.time() # Measurement
 
         if content_type.find('html') >= 0:
@@ -156,9 +209,19 @@ class JalangiResponseHandler:
           if response_text is None:
             return
 
-          if self.cache_config['CACHE_ENABLE']:
+          if content_type.find('html') >= 0:
+            if flow.request.url.endswith('.json'):
+                return
+            logger.info("Response intercepted {HTML}: %s", short_url)
+            response_text = self.safe_get_response_text(flow)
+            if response_text is None:
+                return
+            # Inject before saving to disk
+            response_text = self.inject_candidate_markup(response_text, flow.request.url)
+            # Save the modified HTML as Jalangi2's input
             self.cache.save_cache_file(flow.request.url, response_text, 'html', 'raw')
-          flow.response.text = self.instrumentor.instrument(flow.request.url, response_text, 'html')
+            # Instrument the modified HTML
+            flow.response.text = self.instrumentor.instrument(flow.request.url, response_text, 'html')
 
     except Exception as e:
       logger.error("Exception raised when handling %s", flow.request.url)

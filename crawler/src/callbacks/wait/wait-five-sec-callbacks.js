@@ -10,5 +10,5 @@ module.exports = {
 * @param {*} page 
 */
 async function waitForFiveSecCb(visitor, page){
-  await page.waitForTimeout(5000); // mauall wait for 1 hour
+  await page.waitForTimeout(15000); // mauall wait for 1 hour
 }

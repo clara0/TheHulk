@@ -1,9 +1,9 @@
 import csv
 import json
 
-tranco_file = "/home/jackfromeast/Desktop/TheHulk/dataset/Trenco_KJX3W.csv"  # Path to the Tranco list
-error_report_files = ["/home/jackfromeast/Desktop/TheHulk/tasks/run-crawler-test/outputs/crawler-test-11-19-20-01/crawler-errors.json",
-                     "/home/jackfromeast/Desktop/TheHulk/tasks/run-crawler-test/outputs/crawler-test-11-20-14-31/crawler-errors.json"]
+tranco_file = "/home/clara/jhu/web-sec/proj/TheHulk/dataset/Trenco_KJX3W.csv"  # Path to the Tranco list
+error_report_files = ["/home/clara/jhu/web-sec/proj/TheHulk/tasks/run-crawler-test/outputs/crawler-test-11-19-20-01/crawler-errors.json",
+                     "/home/clara/jhu/web-sec/proj/TheHulk/tasks/run-crawler-test/outputs/crawler-test-11-20-14-31/crawler-errors.json"]
 output_file = "Trenco_KJX3W_Top5K_filtered.csv"  # Path for the output file
 
 def load_error_domains(error_report_path):

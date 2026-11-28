@@ -86,7 +86,7 @@ class Instrumentor:
 
 
     # Use the cached instrumented file if it exists
-    if os.path.exists(instrumented_file_output_path):
+    if False and os.path.exists(instrumented_file_output_path): # force usage of new HTML
       # If the instrumented file bigger than the threshold, return the original file
       # if os.path.getsize(instrumented_file_output_path) > 10 * 1024 * 1024: # 10MB
       #   logger.warn("The instrumented file is too big: %s", instrumented_file_output_path)

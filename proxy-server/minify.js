@@ -33,13 +33,13 @@ const config = {
 
 (async function main(){
   // Load in your code to minify
-  const code = fs.readFileSync('/home/jackfromeast/Desktop/TheHulk/proxy-server/cache/www.youtube.com/d842e6c5816b064198143e38f1266ba5_jalangi_.js', 'utf8');
+  const code = fs.readFileSync('/home/clara/jhu/web-sec/proj/TheHulk/proxy-server/cache/www.youtube.com/d842e6c5816b064198143e38f1266ba5_jalangi_.js', 'utf8');
 
   // Minify the code with Terser
   const minified = await minify(code, config);
 
   // Save the code!
-  fs.writeFileSync('/home/jackfromeast/Desktop/TheHulk/proxy-server/cache/www.youtube.com/d842e6c5816b064198143e38f1266ba5_jalangi_.min.js', minified.code);
+  fs.writeFileSync('/home/clara/jhu/web-sec/proj/TheHulk/proxy-server/cache/www.youtube.com/d842e6c5816b064198143e38f1266ba5_jalangi_.min.js', minified.code);
 
   // Size before and after
   console.log(`Before: ${code.length} bytes`);

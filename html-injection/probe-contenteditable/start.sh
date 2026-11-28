@@ -1,1 +1,1 @@
-cd /home/jackfromeast/Desktop/TheHulk/crawler && node scheduler.js --scheduler-config /home/jackfromeast/Desktop/TheHulk/html-injection/probe-contenteditable/config.scheduler.yml --crawler-config /home/jackfromeast/Desktop/TheHulk/html-injection/probe-contenteditable/config.crawler.yml
+cd /home/clara/jhu/web-sec/proj/TheHulk/crawler && node scheduler.js --scheduler-config /home/clara/jhu/web-sec/proj/TheHulk/html-injection/probe-contenteditable/config.scheduler.yml --crawler-config /home/clara/jhu/web-sec/proj/TheHulk/html-injection/probe-contenteditable/config.crawler.yml

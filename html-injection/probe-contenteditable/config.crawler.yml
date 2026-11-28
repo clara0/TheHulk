@@ -33,7 +33,7 @@ callbacks:
   BEFORE_LOAD_CBS: []
   
   PAGE_ACTIONS_CBS:
-    - file: "/home/jackfromeast/Desktop/TheHulk/html-injection/probe-contenteditable/probe-contenteditable-callbacks.js"
+    - file: "/home/clara/jhu/web-sec/proj/TheHulk/html-injection/probe-contenteditable/probe-contenteditable-callbacks.js"
       function_name: "probeContentEditableCb"
 
   AFTER_LOAD_CBS: []
@@ -41,6 +41,6 @@ callbacks:
   POST_VISIT_CBS: []
 
 others:
-  CODEQL_QUERY_SAVE_PATH: "/home/jackfromeast/Desktop/TheHulk/codeql-query/WebsiteSpecific"
+  CODEQL_QUERY_SAVE_PATH: "/home/clara/jhu/web-sec/proj/TheHulk/codeql-query/WebsiteSpecific"
   COLLECT_DOM_LOOKUP_HINTS: "[extractDOMCLookupsCb] Start." # or ''
   EDITABLE_SITEMAP_SAVE_PATH: 

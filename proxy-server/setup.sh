@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Activate the conda environment
-source ~/miniconda3/etc/profile.d/conda.sh
+source "$(conda info --base)/etc/profile.d/conda.sh"
 conda activate mitmproxy_env
 
 ENV_PATH=$(conda info --base)/envs/mitmproxy_env

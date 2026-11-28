@@ -70,6 +70,10 @@ export class TaintTracking {
     this.clobberableSourcePool = {};
     this.clobberableSinks = {};
 
+    // Multi-gadget chain detector
+    this.candidateTargets = [];
+    this.candidateTargetKeys = new Set();
+
     this.DCHECK = false;
     this.taintStackHelper = new TaintStackHelper();
     this.builtinConcretizeHelper = new DefinedConcretizeBuiltinHelper();
@@ -523,6 +527,47 @@ export class TaintTracking {
   };
 
 
+  recordCandidateTarget(iid, base, offset, observedValue, isComputed) {
+    const concreteBase = TaintHelper.concreteWrappedOnly(base);
+    const concreteOffset = TaintHelper.concreteWrappedOnly(offset);
+
+    let objectName = null;
+
+    if (concreteBase === window) {
+        objectName = "window";
+    } else if (concreteBase === document) {
+        objectName = "document";
+    }
+
+    // Only record named properties on window/document
+    if (objectName === null || typeof concreteOffset !== "string") {
+        return;
+    }
+
+    // Deduplicate by object and property name
+    const key = `${objectName}:${concreteOffset}`;
+
+    if (this.candidateTargetKeys.has(key)) {
+        return;
+    }
+
+    this.candidateTargetKeys.add(key);
+
+    const candidate = {
+        object: objectName,
+        property: concreteOffset,
+        sid: this.sandbox.sid,
+        iid: iid,
+        isComputed: isComputed,
+        observedUndefined:
+            TaintHelper.concreteWrappedOnly(observedValue) === undefined
+    };
+
+    this.candidateTargets.push(candidate);
+    console.log("[CHAIN DETECTOR] Candidate:", candidate);
+  }
+
+
   /**
    * This callback is called before a property of an object is accessed.
    * 
@@ -567,27 +612,47 @@ export class TaintTracking {
    * @returns {{result: *} | undefined} - If an object is returned, the value of the get field operation  is
    * replaced with the value stored in the <tt>result</tt> property of the object.
    */
-  getField (iid, base, offset, val, isComputed, isOpAssign, isMethodCall) {
+  getField(iid, base, offset, val, isComputed, isOpAssign, isMethodCall) {
     try {
-      val = this.taintPropRules.getFieldRules.getRule(base, offset)(base, offset, iid)
-      
-      let reason = this.taintSourceRules.shouldTaintSourceAtGetField(base, offset, val);
-      // if (reason && !TaintHelper.isTainted(val)) {
-      if (reason) {
-        if (val instanceof WrappedValue) {
-          val = val.getConcrete();
-        }
-        let taintInfo = new TaintInfo(iid, reason, new TaintPropOperation("getField", base, [offset], iid));
-        val = TaintHelper.createTaintValue(val, taintInfo);
-      }
+        // Apply Hulk's property-access propagation rule
+        val = this.taintPropRules.getFieldRules.getRule(base, offset)(
+            base, offset, iid
+        );
 
-      return {result: val};
+        // Record the property read for chain exploration
+        try {
+            this.recordCandidateTarget(iid, base, offset, val, isComputed);
+        } catch (recordError) {
+            // Candidate collection must not interrupt taint analysis
+            this.logger.warn("Candidate recording failed", recordError);
+        }
+
+        // Check whether this is a taint source
+        let reason = this.taintSourceRules.shouldTaintSourceAtGetField(base, offset, val);
+
+        if (reason) {
+            if (val instanceof WrappedValue) {
+                val = val.getConcrete();
+            }
+
+            let taintInfo = new TaintInfo(
+                iid,
+                reason,
+                new TaintPropOperation(
+                    "getField",
+                    base,
+                    [offset],
+                    iid
+                )
+            );
+            val = TaintHelper.createTaintValue(val, taintInfo);
+        }
+        return {result: val};
     } catch (e) {
-      // Avoid the error swallow by user program
-      J$$.analysis.logger.warn("(Can be ignored)", e);
-      throw e;
+        J$$.analysis.logger.warn("(Can be ignored)", e);
+        throw e;
     }
-  };
+  }
 
 
   /**

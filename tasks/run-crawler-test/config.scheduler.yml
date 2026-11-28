@@ -1,12 +1,12 @@
 scheduler:
   TEST_NAME: "crawler-test"
   # Path to workspace (base directory for storing results)
-  WORKSPACE: "/home/jackfromeast/Desktop/TheHulk/tasks/run-crawler-test/outputs"
+  WORKSPACE: "/home/clara/jhu/web-sec/proj/TheHulk/tasks/run-crawler-test/outputs"
 
   # Option: "seed" or "list"
   MODE: "list"
   SEED_URL: "https://baidu.com/index.html"
-  URL_LIST: "/home/jackfromeast/Desktop/TheHulk/dataset/Trenco_KJX3W.csv"
+  URL_LIST: "/home/clara/jhu/web-sec/proj/TheHulk/dataset/Trenco_KJX3W.csv"
   URL_LIST_FROM: 6000
   URL_LIST_TO: 7000
 

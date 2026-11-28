@@ -53,7 +53,7 @@ function saveSummaryToJson(summary, outputFile) {
   fs.writeFileSync(outputFile, JSON.stringify(summary, null, 4), 'utf8');
 }
 
-const outputDirectory = "/home/jackfromeast/Desktop/TheHulk/tasks/run-verifier-collection/output/VERIFIER-DOM-CLOBBERING-COLLECTION-11-17-21-04";
+const outputDirectory = "/home/clara/jhu/web-sec/proj/TheHulk/tasks/run-verifier-collection/output/VERIFIER-DOM-CLOBBERING-COLLECTION-11-17-21-04";
 const summaryOutputFile = "./report.json";
 
 const summary = summarizeCrawlerResults(outputDirectory);

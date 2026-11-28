@@ -15,7 +15,7 @@
  * 
  * Usage:
  * --------------------------------
- * node crawler.js --seedurl https://hackmd.io/ --configFile /home/jackfromeast/Desktop/TheHulk/crawler/config.yaml --maxurls 1 --browser chrome --basedir /home/jackfromeast/Desktop/TheHulk/tmp/test-webpage
+ * node crawler.js --seedurl https://hackmd.io/ --configFile /home/clara/jhu/web-sec/proj/TheHulk/crawler/config.yaml --maxurls 1 --browser chrome --basedir /home/clara/jhu/web-sec/proj/TheHulk/tmp/test-webpage
  *
  */
 

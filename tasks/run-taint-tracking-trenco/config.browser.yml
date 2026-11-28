@@ -59,21 +59,21 @@ proxy:
 
 callbacks:
   BEFORE_LOAD_CBS:
-    - file: "/home/jackfromeast/Desktop/TheHulk/gadget-detection/browser/callbacks/install-runtime-analysis-callbacks-playwright.js"
+    - file: "/home/clara/jhu/web-sec/proj/TheHulk/gadget-detection/browser/callbacks/install-runtime-analysis-callbacks-playwright.js"
       function_name: "installJalangi2AndAnalysisCb"
 
-    - file: "/home/jackfromeast/Desktop/TheHulk/tasks/run-taint-tracking-trenco/callbacks/collect-taint-flow-callbacks.js"
+    - file: "/home/clara/jhu/web-sec/proj/TheHulk/tasks/run-taint-tracking-trenco/callbacks/collect-taint-flow-callbacks.js"
       function_name: "collectTaintflowsAtRuntimeCb"
 
   PAGE_ACTIONS_CBS:
-    - file: /home/jackfromeast/Desktop/TheHulk/tasks/run-taint-tracking-builtins/callbacks/wait-for-five-sec-callbacks.js
+    - file: /home/clara/jhu/web-sec/proj/TheHulk/tasks/run-taint-tracking-builtins/callbacks/wait-for-five-sec-callbacks.js
       function_name: "waitForFiveSecCb"
 
-    - file: "/home/jackfromeast/Desktop/TheHulk/tasks/run-taint-tracking-trenco/callbacks/collect-clobberable-sources-sinks-callback.js"
+    - file: "/home/clara/jhu/web-sec/proj/TheHulk/tasks/run-taint-tracking-trenco/callbacks/collect-clobberable-sources-sinks-callback.js"
       function_name: "collectSourcesSinksPerPageCallbacks"
 
   AFTER_LOAD_CBS:
-    - file: "/home/jackfromeast/Desktop/TheHulk/tasks/run-taint-tracking-builtins/callbacks/retest-if-jalangi2-not-found.js"
+    - file: "/home/clara/jhu/web-sec/proj/TheHulk/tasks/run-taint-tracking-builtins/callbacks/retest-if-jalangi2-not-found.js"
       function_name: "retestIfJalangi2NotFound"
 
   POST_VISIT_CBS: []
@@ -81,5 +81,5 @@ callbacks:
 others:
   ### To switch to another analysis, also need to change the entry.js file in the runtime analysis
   ANALYSIS_NAME: "TaintTracking"
-  ANALYSIS_SCRIPT_PATH: "/home/jackfromeast/Desktop/TheHulk/gadget-detection/runtime-analysis/dist/thehulk-runtime-analysis.bundle.js"
-  JALANGI2_RUNTIME_PATH: "/home/jackfromeast/Desktop/TheHulk/gadget-detection/runtime-jalangi2/dist/thehulk-jalangi2-runtime.bundle.js"
+  ANALYSIS_SCRIPT_PATH: "/home/clara/jhu/web-sec/proj/TheHulk/gadget-detection/runtime-analysis/dist/thehulk-runtime-analysis.bundle.js"
+  JALANGI2_RUNTIME_PATH: "/home/clara/jhu/web-sec/proj/TheHulk/gadget-detection/runtime-jalangi2/dist/thehulk-jalangi2-runtime.bundle.js"

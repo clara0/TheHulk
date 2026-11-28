@@ -6,7 +6,7 @@ This script finds the line and column of a given content in a file.
 
 @usage
 -------------------------------------
-python3 content2loc.py --file-path /home/jackfromeast/Desktop/TheHulk/proxy-server/cache/jupyter.org/a6281b19ad2dde82be9e9d94dda81ba0.js --content "a.getErrorPath"
+python3 content2loc.py --file-path /home/clara/jhu/web-sec/proj/TheHulk/proxy-server/cache/jupyter.org/a6281b19ad2dde82be9e9d94dda81ba0.js --content "a.getErrorPath"
 """
 
 import argparse

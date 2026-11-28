@@ -1,12 +1,12 @@
 scheduler:
   TEST_NAME: "probe-contenteditable-top5k-200-60"
   # Path to workspace (base directory for storing results)
-  WORKSPACE: "/home/jackfromeast/Desktop/TheHulk/output/"
+  WORKSPACE: "/home/clara/jhu/web-sec/proj/TheHulk/output/"
 
   # Option: "seed" or "list"
   MODE: "list"
   SEED_URL: "https://www.tiny.cloud/"
-  URL_LIST: "/home/jackfromeast/Desktop/TheHulk/html-injection/probe-contenteditable/tranco-5k-05-03.csv"
+  URL_LIST: "/home/clara/jhu/web-sec/proj/TheHulk/html-injection/probe-contenteditable/tranco-5k-05-03.csv"
 
   # Format of the urls.csv file:
   #   1,google.com
