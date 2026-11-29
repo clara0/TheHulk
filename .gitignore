@@ -8,6 +8,7 @@ node_modules/
 
 ## Ignore all the output directories
 output/
+rounds/
 
 ## For any directory under output that should not be ignored, add a ! before the directory name
 # !output/some-directory/
