@@ -1,0 +1,40 @@
+[
+  {
+    "round": 0,
+    "injectedTargets": [],
+    "observedCandidates": 1,
+    "newTargets": [
+      "featureA"
+    ],
+    "accumulatedTargets": [
+      "featureA"
+    ]
+  },
+  {
+    "round": 1,
+    "injectedTargets": [
+      "featureA"
+    ],
+    "observedCandidates": 2,
+    "newTargets": [
+      "featureB"
+    ],
+    "accumulatedTargets": [
+      "featureA",
+      "featureB"
+    ]
+  },
+  {
+    "round": 2,
+    "injectedTargets": [
+      "featureA",
+      "featureB"
+    ],
+    "observedCandidates": 2,
+    "newTargets": [],
+    "accumulatedTargets": [
+      "featureA",
+      "featureB"
+    ]
+  }
+]

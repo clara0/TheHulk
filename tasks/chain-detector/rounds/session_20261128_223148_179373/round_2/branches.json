@@ -1,0 +1,18 @@
+[
+  {
+    "sid": 1,
+    "iid": 16,
+    "object": "window",
+    "property": "featureA",
+    "outcome": true,
+    "sourceFile": "5f1095025cd71cdc4abf4d12852412aa.js"
+  },
+  {
+    "sid": 1,
+    "iid": 8,
+    "object": "window",
+    "property": "featureB",
+    "outcome": true,
+    "sourceFile": "5f1095025cd71cdc4abf4d12852412aa.js"
+  }
+]

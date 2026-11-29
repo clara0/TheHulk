@@ -1,11 +1,31 @@
+
 <!DOCTYPE html>
 <html>
+<head>
+    <title>Hulk Multi-Gadget Chain Test</title>
+</head>
 <body>
-    <h1>Hulk Baseline Test</h1>
+    <h1>Multi-Gadget Chain Test</h1>
 
     <script>
         if (window.featureA) {
             console.log("FEATURE A ENABLED");
+
+            if (window.featureB) {
+                console.log("FEATURE B ENABLED");
+
+                // Third clobberable property
+                const payload = window.payloadC;
+
+                console.log("PAYLOAD C:", payload);
+
+                // Potential dangerous sink
+                document.write(payload);
+
+            } else {
+                console.log("FEATURE B DISABLED");
+            }
+
         } else {
             console.log("FEATURE A DISABLED");
         }

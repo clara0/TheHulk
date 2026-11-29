@@ -1,0 +1,10 @@
+[
+  {
+    "object": "window",
+    "property": "featureB",
+    "sid": 1,
+    "iid": 65,
+    "isComputed": false,
+    "observedUndefined": true
+  }
+]

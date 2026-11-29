@@ -73,6 +73,7 @@ export class TaintTracking {
     // Multi-gadget chain detector
     this.candidateTargets = [];
     this.candidateTargetKeys = new Set();
+    this.branchRecords = [];
 
     this.DCHECK = false;
     this.taintStackHelper = new TaintStackHelper();
@@ -207,16 +208,42 @@ export class TaintTracking {
    * @returns {{result: *}|undefined} - If an object is returned, the result of the conditional expression is
    * replaced with the value stored in the <tt>result</tt> property of the object.
    */
-  conditional (iid, result) {
-    try{
-      if (this.recordControlFlow && TaintHelper.isTainted(result)) {
-        Utils.reportControlFlowConditions(result, iid);
-      }
+  conditional(iid, result) {
+    const concreteResult = TaintHelper.concreteWrappedOnly(result);
+
+    // Record both true and false outcomes
+    try {
+        const sid = this.sandbox.sid;
+        const metadata = this.sandbox.smap?.[sid];
+        const branch = metadata?.hulkExtensionBranches?.[iid];
+
+        if (branch) {
+            const record = {
+                sid: sid,
+                iid: iid,
+                object: branch.object,
+                property: branch.property,
+                outcome: Boolean(concreteResult),
+                sourceFile: metadata.originalCodeFileName
+            };
+            this.branchRecords.push(record);
+            console.log("[CHAIN BRANCH]", record);
+        }
+
     } catch (e) {
-      ;
+        this.logger.warn("Branch recording failed", e);
     }
-    return {result: TaintHelper.concreteWrappedOnly(result)};
-  };
+
+    try {
+        if (this.recordControlFlow && TaintHelper.isTainted(result)) {
+            Utils.reportControlFlowConditions(result, iid);
+        }
+    } catch (e) {
+        ; // do nothing
+    }
+
+    return {result: concreteResult};
+  }
 
   /**
    * This callback is called before a string passed as an argument to eval or Function is instrumented.

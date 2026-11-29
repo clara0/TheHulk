@@ -1,0 +1,36 @@
+[
+  {
+    "taintInfo": {
+      "taintIDs": [
+        0
+      ],
+      "taintSources": [
+        {
+          "location": 17,
+          "reason": "SOURCE-FROM-WINDOW",
+          "operation": {
+            "operation": "getField",
+            "base": "[object Window]",
+            "arguments": [
+              "featureA"
+            ],
+            "location": 17
+          }
+        }
+      ],
+      "taintSink": {},
+      "taintPropOperations": [
+        {
+          "operation": "getField",
+          "base": "[object Window]",
+          "arguments": [
+            "featureA"
+          ],
+          "location": 17
+        }
+      ]
+    },
+    "result": true,
+    "iid": 16
+  }
+]

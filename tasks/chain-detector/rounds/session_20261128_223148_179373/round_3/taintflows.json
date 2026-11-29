@@ -1,0 +1,52 @@
+[
+    {
+        "sourceReason": "SOURCE-FROM-WINDOW",
+        "sinkReason": "SINK-TO-DOCUMENT-WRITE",
+        "sinkLoc": 193,
+        "taintedValue": {
+            "concrete": "[object HTMLAnchorElement]",
+            "taintInfo": {
+                "taintID": [
+                    2
+                ],
+                "taintPropOperations": [
+                    {
+                        "operation": "getField",
+                        "base": "[object Window]",
+                        "arguments": [
+                            "payloadC"
+                        ],
+                        "location": 113
+                    }
+                ],
+                "taintSink": {
+                    "location": 193,
+                    "reason": "SINK-TO-DOCUMENT-WRITE",
+                    "operation": {
+                        "operation": "invokeFun:write",
+                        "base": "[object HTMLDocument]",
+                        "arguments": [
+                            "[object HTMLAnchorElement]"
+                        ],
+                        "location": 193
+                    }
+                },
+                "taintSource": [
+                    {
+                        "location": 113,
+                        "reason": "SOURCE-FROM-WINDOW",
+                        "operation": {
+                            "operation": "getField",
+                            "base": "[object Window]",
+                            "arguments": [
+                                "payloadC"
+                            ],
+                            "location": 113
+                        }
+                    }
+                ]
+            }
+        },
+        "iid": 193
+    }
+]

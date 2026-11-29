@@ -23,13 +23,13 @@ class Instrumentor:
       self.instrument_script_path = hulk_base_dir / self.instrument_script_path
 
     self.jalangi_args = instrument_config['JALANGI_ARGS']
-    self.save_failed_instrumentation = instrument_config['SAVE_FAILED_INSTRUMENTATION']
+    self.should_save_failed_instrumentation = instrument_config['SAVE_FAILED_INSTRUMENTATION']
     self.fail_instrumentation_path = Path(instrument_config['FAIL_INSTRUMENTATION_PATH'])
 
     if not self.fail_instrumentation_path.is_absolute():
       self.fail_instrumentation_path = hulk_base_dir / self.fail_instrumentation_path
 
-    if (self.save_failed_instrumentation):
+    if (self.should_save_failed_instrumentation):
       os.makedirs(self.fail_instrumentation_path, exist_ok=True)
 
     self.cache = cache
@@ -40,15 +40,17 @@ class Instrumentor:
     command = f"node --max-old-space-size=32768 {self.instrument_script_path} {jalangi_args} {original_file_output_path} --out {instrumented_file_output_path} --outDir {os.path.dirname(instrumented_file_output_path)}"
 
     try:
+      # result = subprocess.run(command, shell=True, env=sub_env, check=True, timeout=300,
+      #                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
       result = subprocess.run(command, shell=True, env=sub_env, check=True, timeout=300,
-                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                              capture_output=True, text=True)
       
       if result.returncode == 0:
         return True
       else:
         logger.error("Instrumentation failed: %s", str(url))
         logger.error("Command: %s", command)
-        if (self.save_failed_instrumentation):
+        if (self.should_save_failed_instrumentation):
           self.save_failed_instrumentation(command)
 
         return False
@@ -59,14 +61,17 @@ class Instrumentor:
     
     except subprocess.CalledProcessError as e:
       logger.error("Instrumentation failed: %s", str(url))
-      if (self.save_failed_instrumentation):
+      if (self.should_save_failed_instrumentation):
         self.save_failed_instrumentation(command)
+      logger.error("Instrumentation command: %s", command)
+      logger.error("Instrumentation stderr: %s", e.stderr)
+      logger.error("Instrumentation stdout: %s", e.stdout)
 
       return False
 
     except Exception as e:
       logger.error("Instrumentation failed: %s", str(url))
-      if (self.save_failed_instrumentation):
+      if (self.should_save_failed_instrumentation):
         self.save_failed_instrumentation(command)
 
       return False
@@ -112,7 +117,7 @@ class Instrumentor:
     else:
       return content
 
-  def save_failed_instrumentation(command):
+  def save_failed_instrumentation(self, command):
     command_file_path = os.path.join(self.fail_instrumentation_path, 'failed_cmd.log')
     with open(command_file_path, 'a') as f:
         f.write(command + '\n')

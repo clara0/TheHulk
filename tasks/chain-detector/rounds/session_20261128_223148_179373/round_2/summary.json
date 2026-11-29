@@ -1,0 +1,16 @@
+{
+  "round": 2,
+  "injectedTargets": [
+    "featureA",
+    "featureB"
+  ],
+  "observedCandidates": 4,
+  "newTargets": [
+    "payloadC"
+  ],
+  "accumulatedTargets": [
+    "featureA",
+    "featureB",
+    "payloadC"
+  ]
+}

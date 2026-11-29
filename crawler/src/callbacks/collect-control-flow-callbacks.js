@@ -17,6 +17,7 @@ async function collectControlFlowPerPageCallbacks(visitor, page) {
 
   let allControlFlowConditions = [];
   let allCandidateTargets = [];
+  let allBranchRecords = [];
 
   // Collect analysis results from a frame
   const collectFromFrame = async (frame) => {
@@ -26,7 +27,8 @@ async function collectControlFlowPerPageCallbacks(visitor, page) {
 
         return {
           conditions: analysis?.controlFlowConditions || [],
-          candidates: analysis?.candidateTargets || []
+          candidates: analysis?.candidateTargets || [],
+          branches: analysis?.branchRecords || []
         };
       });
     } catch (error) {
@@ -51,6 +53,9 @@ async function collectControlFlowPerPageCallbacks(visitor, page) {
   allCandidateTargets.push(
     ...mainFrameResults.candidates
   );
+  allBranchRecords.push(
+    ...mainFrameResults.branches
+  );
 
   // Collect from child frames as well
   for (const frame of page.frames()) {
@@ -66,6 +71,9 @@ async function collectControlFlowPerPageCallbacks(visitor, page) {
 
     allCandidateTargets.push(
       ...results.candidates
+    );
+    allBranchRecords.push(
+      ...results.branches
     );
   }
 
@@ -94,21 +102,30 @@ async function collectControlFlowPerPageCallbacks(visitor, page) {
     'candidates.json'
   );
 
+  const branchesSavePath = path.join(
+    visitor.webpageCrawlerFolder,
+    "branches.json"
+  );
+  
   try {
     await fs.mkdir(visitor.webpageCrawlerFolder, {
       recursive: true
     });
-
-    // Preserve existing control-flow output
+    
     await fs.writeFile(
       controlFlowSavePath,
       JSON.stringify(allControlFlowConditions, null, 2)
     );
-
+    
     // Save candidate targets
     await fs.writeFile(
       candidatesSavePath,
       JSON.stringify(allCandidateTargets, null, 2)
+    );
+    
+    await fs.writeFile(
+      branchesSavePath,
+      JSON.stringify(allBranchRecords, null, 2)
     );
 
     visitor.logger.info(

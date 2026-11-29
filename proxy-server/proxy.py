@@ -199,6 +199,9 @@ class JalangiResponseHandler:
           instrument_end_time = time.time() # Measurement
 
         if content_type.find('html') >= 0:
+          # ignore favicons for now
+          if flow.request.url.endswith('/favicon.ico'):
+            return
           # If URL ends with .json, we will not instrument it
           if flow.request.url.endswith('.json'):
             return
@@ -210,12 +213,14 @@ class JalangiResponseHandler:
             return
 
           if content_type.find('html') >= 0:
+            if flow.request.url.endswith('/favicon.ico'):
+              return
             if flow.request.url.endswith('.json'):
-                return
+              return
             logger.info("Response intercepted {HTML}: %s", short_url)
             response_text = self.safe_get_response_text(flow)
             if response_text is None:
-                return
+              return
             # Inject before saving to disk
             response_text = self.inject_candidate_markup(response_text, flow.request.url)
             # Save the modified HTML as Jalangi2's input
